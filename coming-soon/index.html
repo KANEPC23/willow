@@ -42,9 +42,26 @@
     overflow-x:hidden;
     position:relative;
   }
+  /* hero photo (stock placeholder until Willowfield supplies a project photo) */
+  .hero-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(14,27,20,.94) 0%,rgba(14,27,20,.84) 42%,rgba(14,27,20,.55) 100%),
+      linear-gradient(180deg,rgba(14,27,20,.35) 0%,rgba(14,27,20,0) 30%,rgba(14,27,20,.85) 100%),
+      url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=75&auto=format&fit=crop") center/cover no-repeat,
+      var(--forest-black);
+  }
+  @media(max-width:760px){
+    .hero-bg{
+      background:
+        linear-gradient(180deg,rgba(14,27,20,.80) 0%,rgba(14,27,20,.88) 45%,rgba(14,27,20,.96) 100%),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=70&auto=format&fit=crop") 65% center/cover no-repeat,
+        var(--forest-black);
+    }
+  }
   /* ruled-line texture, same as the main site hero */
   body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
     background-image:linear-gradient(var(--line-dark) 1px,transparent 1px);
     background-size:100% 46px;opacity:.35;
   }
@@ -52,14 +69,14 @@
 
   /* signature element: oversized willow mark, drawn in brass outline */
   .mark-bg{
-    position:fixed;z-index:0;pointer-events:none;
+    position:fixed;z-index:1;pointer-events:none;
     right:-8vw;bottom:-10vh;width:min(62vw,720px);height:auto;
     opacity:.09;
   }
   .mark-bg path{fill:none;stroke:var(--brass-bright);stroke-width:.35}
   .mark-bg line{stroke:var(--limestone);stroke-width:.3}
 
-  .wrap{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:0 32px}
+  .wrap{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:0 32px}
 
   header{padding:28px 0}
   .brand{display:inline-flex;align-items:center;gap:12px;color:var(--paper)}
@@ -99,7 +116,7 @@
   .info a.val:hover,.info a.val:focus-visible{color:var(--paper);border-color:var(--brass-bright)}
   a:focus-visible{outline:2px solid var(--brass-bright);outline-offset:3px}
 
-  footer{padding:26px 0 30px;border-top:1px solid var(--line-dark);position:relative;z-index:1}
+  footer{padding:26px 0 30px;border-top:1px solid var(--line-dark);position:relative;z-index:2}
   .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--sage)}
 
   @media(max-width:760px){
@@ -112,6 +129,8 @@
 </style>
 </head>
 <body>
+
+<div class="hero-bg" aria-hidden="true"></div>
 
 <svg class="mark-bg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
   <path d="M20 3 C20 16, 10 20, 6 34 C16 30, 20 22, 20 14 C20 22, 24 30, 34 34 C30 20, 20 16, 20 3 Z"/>
