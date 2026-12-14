@@ -1,0 +1,12 @@
+// Cloudflare Worker for willowfd.com: serves ONLY the coming-soon/ folder.
+// The rest of this repo (index.html demo site, app.html portal demo) must never
+// ship to the client's domain, so the assets directory is pinned here.
+// Custom domains (willowfd.com, www) are attached in the dashboard, not here.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "willowfd-coming-soon",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./coming-soon"
+  }
+}
