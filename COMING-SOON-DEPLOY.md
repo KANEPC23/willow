@@ -5,7 +5,7 @@
 **Preview:** live now at `https://wf.kanepc.com/coming-soon/`.
 
 ## Before it goes live
-- [ ] **Confirm the email.** `hello@willowfd.com` is a placeholder (handoff R1). Make sure that inbox exists and someone reads it, or change it in `coming-soon/index.html`.
+- [x] **Email:** `hello@willowfd.com` does not exist, so the page shows no email (2026-12-14). Add a contact column back once Willowfield names a real, monitored inbox.
 - [ ] **Confirm who controls `willowfd.com`** (handoff R2): the registrar login and which Cloudflare account the zone is in.
 - [ ] **Check the zone's mail records first.** Before you touch DNS, write down the existing MX / SPF / DKIM / DMARC records and leave them alone. The Worker custom domain only replaces the apex and `www` web records.
 - [ ] **Confirm the legal name in the footer** (handoff R4): "Willowfield Development LLC".
