@@ -1,0 +1,129 @@
+{
+  "schema": "kpc-handoff/1",
+  "app": "Willow FD (Willowfield Construction Services)",
+  "updated_at": "2026-12-20T07:20:00Z",
+  "status": {
+    "stage": "Pre-launch",
+    "phase": "Coming-soon page live; pitch demos ready",
+    "summary": "willowfd.com serves a branded coming-soon page from the Cloudflare Worker willowfd-coming-soon, deployed from main. The marketing-site and operations-portal demos are at wf.kanepc.com for the pitch. Email authentication (DKIM, DMARC) on willowfd.com is still to do."
+  },
+  "links": {
+    "website": "https://willowfd.com"
+  },
+  "next_up": [
+    "Finish email authentication on willowfd.com: DKIM signing and a DMARC record (T-001 to T-003)",
+    "Get a real contact inbox from Willowfield and add the 'Start a project' column back to the coming-soon page (T-004)",
+    "Swap the stock hero photo for a real Willowfield project photo and remove images.unsplash.com from the CSP (T-005)",
+    "Pitch the demos at wf.kanepc.com to Willowfield",
+    "On a signed demo, scope the production portal (Vite + React + Supabase, Entra PKCE) against their real jobs and Procore, QuickBooks and SharePoint"
+  ],
+  "todos": [
+    {
+      "id": "T-001",
+      "kind": "console",
+      "title": "Stop proxying Microsoft records on willowfd.com",
+      "where": "Cloudflare > willowfd.com > DNS > Records: set lyncdiscover and sip to DNS only; delete msoid",
+      "why": "Microsoft records must not go through Cloudflare's proxy, and msoid is a retired record",
+      "verify": "The three records show a grey cloud (or msoid is gone); dig lyncdiscover.willowfd.com returns the webdir.online.lync.com CNAME",
+      "added": "2026-12-14",
+      "state": "open"
+    },
+    {
+      "id": "T-002",
+      "kind": "console",
+      "title": "Enable Microsoft 365 DKIM signing for willowfd.com",
+      "where": "Willowfield's Defender portal > Email & collaboration > Policies & rules > Threat policies > Email authentication settings > DKIM: copy the selector1 and selector2 CNAMEs, add both in Cloudflare DNS as DNS only, then turn signing on",
+      "why": "willowfd.com has no DKIM, so mail from Willowfield is not signed and is easier to spoof",
+      "verify": "Defender shows Valid with the toggle on; a test email's headers show dkim=pass with d=willowfd.com",
+      "added": "2026-12-14",
+      "state": "open"
+    },
+    {
+      "id": "T-003",
+      "kind": "console",
+      "title": "Add a DMARC record for willowfd.com",
+      "where": "Cloudflare > willowfd.com > Email > DMARC Management (or a TXT record on _dmarc: v=DMARC1; p=none; rua=mailto:<monitored reports mailbox>)",
+      "why": "There is no DMARC policy, which Cloudflare's own recommendations flag. Start at p=none, then tighten to quarantine after 2 to 4 weeks of clean reports",
+      "verify": "dig TXT _dmarc.willowfd.com returns v=DMARC1; reports start arriving within 48 hours",
+      "added": "2026-12-14",
+      "state": "open"
+    },
+    {
+      "id": "T-004",
+      "kind": "account",
+      "title": "Get a real contact inbox from Willowfield",
+      "where": "Willowfield's M365 tenant (an existing mailbox, or a shared mailbox such as info@), then tell the Willow FD chat",
+      "why": "hello@willowfd.com does not exist, so the coming-soon page has no email address. A contact address is needed before the full site launches",
+      "verify": "A test email to the address is received; the page shows the address again after the PR merges",
+      "added": "2026-12-14",
+      "state": "open"
+    },
+    {
+      "id": "T-005",
+      "kind": "other",
+      "title": "Get a real project photo from Willowfield",
+      "where": "Upload it in the Willow FD chat (landscape, their best finished interior)",
+      "why": "The hero image is stock (Unsplash). On a contractor's own domain it reads as their work",
+      "verify": "willowfd.com shows the real photo, hosted with the page, and the CSP no longer lists images.unsplash.com",
+      "added": "2026-12-14",
+      "state": "open"
+    }
+  ],
+  "decisions_waiting": [
+    {
+      "id": "D-001",
+      "question": "Which legal name goes in the site footer?",
+      "options": [
+        "Willowfield Development LLC (licensed NY entity, DOS #4167405)",
+        "Willowfield Design LLC (owns the domain)",
+        "Willowfield Construction Services (trade name only)"
+      ],
+      "recommendation": "Confirm with Willowfield. The footer currently says Willowfield Development LLC, which matches the licensed NY entity",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "D-002",
+      "question": "Keep the proposed forest-and-brass identity, or swap in Willowfield's own brand assets?",
+      "options": [
+        "Keep the proposed identity and sell it as part of the rebrand",
+        "Swap in their real logo and colors if they have them"
+      ],
+      "recommendation": "Ask Willowfield at the pitch. If they have no usable brand assets, keep the proposed identity",
+      "added": "2026-12-20"
+    }
+  ],
+  "loose_ends": [
+    "Previews Base build settings show 'Configured API token unavailable'. This is harmless while 'Builds for Preview branches' is off; create a new token there if preview builds are ever turned back on.",
+    "The marketing demo (index.html) still has placeholder contact details: a fake phone number and a contact form that doesn't send. Fix these before it is promoted to willowfd.com.",
+    "The portal demo (app.html) sets retainage at 10%; New York caps private-contract retainage at 5%. Fix it before the pitch if realism matters.",
+    "The old willowfd.com contact page referenced dev1.kanepc.com, which is stale Kane PC dev infrastructure. Confirm nothing still points there.",
+    "No square app icon in the repo yet, so the logo field is left out."
+  ],
+  "ideas": [
+    {
+      "date": "2026-12-14",
+      "kind": "direction",
+      "note": "Hosting: client sites go on Cloudflare Workers connected to the repo, with wrangler.jsonc pinning the assets directory so only the intended folder ships. workers_dev and preview_urls are pinned off in the config."
+    }
+  ],
+  "chats": [
+    {
+      "session": "https://claude.ai/code/session_011JVYHUA695FyXNcepzFvQH",
+      "title": "Willowfield coming-soon page on Cloudflare (willowfd.com)",
+      "state": "active",
+      "checklist": {
+        "merged": false,
+        "ci_green": true,
+        "functional": true,
+        "documented": true,
+        "handoff": true,
+        "kickoff": true
+      },
+      "blockers": [
+        "The PR adding docs/HANDOFF.json and CLAUDE.md is waiting for Bill's OK to merge"
+      ],
+      "kickoff": "Pick up Willow FD (repo KANEPC23/willow). Read CLAUDE.md, docs/HANDOFF.json and COMING-SOON-DEPLOY.md first, and answer any open kpc-handoff issues. willowfd.com is live: a coming-soon page served by the Cloudflare Worker willowfd-coming-soon, which deploys from main. Next: (1) verify Bill's email-DNS to-dos T-001 to T-003 with dig and a test email's headers; (2) when Willowfield supplies a real inbox (T-004) or project photo (T-005), update coming-soon/ and its CSP in coming-soon/_headers; (3) prepare the wf.kanepc.com demos for the pitch, including the NY 5% retainage fix in app.html. Merges wait for Bill's OK.",
+      "last_checkin": "2026-12-20T07:20:00Z"
+    }
+  ]
+}
