@@ -1,7 +1,7 @@
 {
   "schema": "kpc-handoff/1",
   "app": "Willow FD (Willowfield Construction Services)",
-  "updated_at": "2026-12-20T07:20:00Z",
+  "updated_at": "2026-12-20T15:00:00Z",
   "status": {
     "stage": "Pre-launch",
     "phase": "Coming-soon page live; pitch demos ready",
@@ -110,20 +110,18 @@
     {
       "session": "https://claude.ai/code/session_011JVYHUA695FyXNcepzFvQH",
       "title": "Willowfield coming-soon page on Cloudflare (willowfd.com)",
-      "state": "active",
+      "state": "ready_to_archive",
       "checklist": {
-        "merged": false,
+        "merged": true,
         "ci_green": true,
         "functional": true,
         "documented": true,
         "handoff": true,
         "kickoff": true
       },
-      "blockers": [
-        "The PR adding docs/HANDOFF.json and CLAUDE.md is waiting for Bill's OK to merge"
-      ],
+      "blockers": [],
       "kickoff": "Pick up Willow FD (repo KANEPC23/willow). Read CLAUDE.md, docs/HANDOFF.json and COMING-SOON-DEPLOY.md first, and answer any open kpc-handoff issues. willowfd.com is live: a coming-soon page served by the Cloudflare Worker willowfd-coming-soon, which deploys from main. Next: (1) verify Bill's email-DNS to-dos T-001 to T-003 with dig and a test email's headers; (2) when Willowfield supplies a real inbox (T-004) or project photo (T-005), update coming-soon/ and its CSP in coming-soon/_headers; (3) prepare the wf.kanepc.com demos for the pitch, including the NY 5% retainage fix in app.html. Merges wait for Bill's OK.",
-      "last_checkin": "2026-12-20T07:20:00Z"
+      "last_checkin": "2026-12-20T15:00:00Z"
     }
   ]
 }
